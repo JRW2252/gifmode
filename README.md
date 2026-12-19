@@ -1,42 +1,96 @@
 # gifmode
 
-A macOS menu bar GIF and sticker search built to beat the built-in Messages `#images` search.
+**Fast GIF and sticker search for macOS, from the menu bar or one keystroke.**
 
-## Use
-- Click the menu bar icon, or press **⌥⌘G** anywhere, including inside Messages. You can change the shortcut in Settings → General.
-- Type to search. **Return** pastes the selected (or first) result straight into the app you were in. **⌘Return** only copies it.
-- **⌘S** switches between GIFs and stickers. Arrow keys browse the grid, **⌘F** adds a favorite, **Esc** closes.
-- Drag any result into a conversation. Right-click for Copy, Favorite or Show in Finder.
-- An empty search shows trending. The Favorites and Recent tabs keep the ones you use.
+gifmode opens a Spotlight-style panel over whatever app you're in, searches GIPHY and KLIPY at once, and pastes the real animated GIF straight into your conversation. It's built to replace the built-in Messages `#images` search, which sets a low bar.
 
-## Why it's better than the native search
-- Two sources, GIPHY and KLIPY, searched in parallel and interleaved, with duplicates removed.
-- A masonry grid that keeps each GIF's real shape, with animated previews.
-- Keyboard-first, opens over any app, and pastes the real animated `.gif` file.
-- Stickers as well as GIFs, a rating filter, recents and favorites.
+## Features
 
-## Setup
-1. Build and install: `scripts/build-app.sh --install` (copies to /Applications and launches). Plain `scripts/build-app.sh` builds `build/gifmode.app` only.
-2. Open Settings from the menu bar icon (right-click) and add a free API key for GIPHY and/or KLIPY.
-   Keys are tested before saving, kept in the Keychain, and the previous key can be restored in one click.
-3. For auto-paste, allow gifmode in System Settings → Privacy & Security → Accessibility.
-   Builds are ad-hoc signed, so after a rebuild you may need to remove gifmode there and add it again.
+- **One shortcut, any app:** press **⌥⌘G** (changeable) or click the menu bar icon. The panel opens without taking focus from the app you were typing in.
+- **Two sources, one grid:** GIPHY and KLIPY are searched in parallel, interleaved, and de-duplicated.
+- **GIFs and stickers:** switch with **⌘S**. Stickers keep their transparent backgrounds.
+- **A grid that respects the GIF:** masonry layout keeps each result's real shape, with animated previews.
+- **Paste, copy or drag:** Return pastes the actual animated `.gif` file into the frontmost app, ⌘Return copies it, or drag it anywhere.
+- **Trending, favorites, recents:** an empty search shows what's trending, and the tabs keep what you use.
+- **Safe key handling:** API keys live in the Keychain, are tested before saving, can't be changed by a stray keystroke, and the previous key is one click away.
+- **Stays out of the way:** menu-bar only, launches at login, content rating filter.
 
-gifmode opens at login by default (switch it off in Settings → General). Requires macOS 14+.
-The menu bar app builds with the Command Line Tools alone.
+## Keyboard shortcuts
 
-## Messages extension (iPhone)
-`Messages/` holds a Messages app extension that searches the same sources from inside Messages.
-It's generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen) from `Messages/project.yml` and needs full Xcode.
+| Keys | Action |
+| --- | --- |
+| ⌥⌘G | Open or close gifmode (change it in Settings → General) |
+| Return | Paste the selected result into the app you were in |
+| ⌘Return | Copy the selected result |
+| ↑ ↓ ← → | Browse the grid (↓ from the search field starts browsing) |
+| ⌘S | Switch between GIFs and stickers |
+| ⌘F | Add or remove the selected result from favorites |
+| Esc | Close the panel |
+
+## Requirements
+
+- macOS 14 or later
+- A free API key from [GIPHY](https://developers.giphy.com/dashboard/) and/or [KLIPY](https://klipy.com/docs). Both is best.
+- To build the menu bar app: Swift 6 (the Xcode Command Line Tools are enough)
+- To build the Messages extension: full Xcode, [XcodeGen](https://github.com/yonaskolb/XcodeGen), and an Apple developer team (a free Apple ID works)
+
+## Install
 
 ```bash
-cd Messages && xcodegen generate
+git clone https://github.com/JRW2252/gifmode.git
+cd gifmode
+scripts/build-app.sh --install
 ```
 
-Set `DEVELOPMENT_TEAM` in `project.yml` to your own team before building.
-Mac Messages finds the extension but only lists Apple's own apps in its + menu, so on the Mac use the shortcut instead.
-On iPhone and iPad it appears under the + menu's More section.
+This builds a release, copies `gifmode.app` to `/Applications`, and launches it. Run `scripts/build-app.sh` without `--install` to build `build/gifmode.app` only.
+
+### First run
+
+1. Right-click the menu bar icon → **Settings…**
+2. Under **Sources**, click **Add Key…** for GIPHY and/or KLIPY, paste the key, and **Save**. gifmode checks the key before keeping it. **Test sources** confirms GIFs and stickers work for each one.
+3. To paste with Return, allow gifmode in **System Settings → Privacy & Security → Accessibility**. Without it, picked results are copied and you press ⌘V yourself.
+
+Builds are ad-hoc signed, so macOS may forget the Accessibility permission after a rebuild. If pasting stops working, remove gifmode from that list and add it again.
+
+## Messages extension (iPhone and iPad)
+
+`Messages/` contains a Messages app extension with the same search, for use inside Messages on iPhone and iPad (it appears under the **+** menu's **More** section). It shares the search code with the Mac app.
+
+```bash
+cd Messages
+xcodegen generate
+open gifmodeMessages.xcodeproj
+```
+
+Set `DEVELOPMENT_TEAM` in `Messages/project.yml` to your own team ID before building.
+
+On the Mac, Messages discovers the extension but only lists Apple's own apps in its **+** menu, so use the gifmode shortcut there instead.
+
+## Project layout
+
+```
+Sources/gifmode/       Menu bar app (SwiftPM, AppKit + SwiftUI)
+  AppDelegate.swift      Status item, floating search panel, key handling, paste
+  Providers.swift        GIPHY and KLIPY clients and result merging (shared with Messages)
+  SearchModel.swift      Search state, paging, favorites, recents, grid layout
+  SearchView.swift       Search panel UI
+  SettingsView.swift     Settings: keys, shortcut recorder, login item, paste access
+  Settings.swift         Keychain storage, key backup, launch at login
+  HotKey.swift           Global shortcut (Carbon) and shortcut model
+  GIFStore.swift         Download cache, clipboard, drag and drop, paste
+Support/Info.plist     Menu bar app bundle settings
+scripts/build-app.sh   Builds, signs (ad-hoc) and optionally installs the app
+Messages/              Messages extension (XcodeGen project.yml, app and extension sources)
+```
+
+## Privacy
+
+- Searches go directly from your Mac to GIPHY and KLIPY. There's no gifmode server.
+- API keys are stored in your Keychain. API requests aren't written to the on-disk network cache.
+- KLIPY asks for a per-user id. gifmode sends a random id generated on first run.
+- Downloaded GIFs are cached in `~/Library/Caches/gifmode` so pasting and dragging work.
 
 ## Notes
-- Tenor's API shut down in June 2026, so it isn't a source.
-- KLIPY asks for a per-user id. gifmode sends a random id generated on first run.
+
+- Tenor isn't a source: Google shut down the Tenor API in June 2026.
+- GIPHY's free key allows about 100 searches an hour, KLIPY's test key about 100 a minute.
