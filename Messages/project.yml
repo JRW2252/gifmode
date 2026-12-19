@@ -1,0 +1,64 @@
+name: gifmodeMessages
+options:
+  bundleIdPrefix: app.gifmode
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: W48K29YKW7
+targets:
+  gifmodeMessages:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.gifmode.messages
+        PRODUCT_NAME: gifmodeMessages
+        INFOPLIST_KEY_CFBundleDisplayName: "gifmode for Messages"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SUPPORTS_MACCATALYST: YES
+        DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
+        TARGETED_DEVICE_FAMILY: "1,2,6"
+    entitlements:
+      path: App/gifmodeMessages.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+    dependencies:
+      - target: gifmodeMessagesExtension
+  gifmodeMessagesExtension:
+    type: app-extension.messages
+    platform: iOS
+    sources:
+      - Extension
+      - path: ../Sources/gifmode/Providers.swift
+    info:
+      path: Extension/Info.plist
+      properties:
+        CFBundleDisplayName: gifmode
+        CFBundlePackageType: XPC!
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.message-payload-provider
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MessagesViewController
+    entitlements:
+      path: Extension/gifmodeMessagesExtension.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.gifmode.messages.extension
+        PRODUCT_NAME: gifmodeMessagesExtension
+        SUPPORTS_MACCATALYST: YES
+        DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
+        TARGETED_DEVICE_FAMILY: "1,2,6"

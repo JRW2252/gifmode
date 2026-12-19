@@ -1,0 +1,474 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		59F7702EA090DEE33D4C8DDE /* gifmodeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82F9DA27DCBCB73F2CE1B8F7 /* gifmodeApp.swift */; };
+		701007BB98ED47A77CB60073 /* Providers.swift in Sources */ = {isa = PBXBuildFile; fileRef = F145C20E53DF21F08F726339 /* Providers.swift */; };
+		A7AE0204EBB6F5B2C8C9AA3A /* gifmodeMessagesExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1AE792A9045C24F83A77C127 /* gifmodeMessagesExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D0277EA2E161E9A2CAC5A581 /* MessagesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C735176E98EFDEC816C5ED9 /* MessagesViewController.swift */; };
+		E4DE1A255876C9A8F591E81B /* ExtensionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3AADD92D99E141B9FA4B99A /* ExtensionModel.swift */; };
+		F026430FD7B2DBEEEC08DFE1 /* ExtensionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14507E44F631A28BF68BDF9F /* ExtensionView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		81CCB2B2C919B7535E270338 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8C20C72217833626D7DC5519 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 56547C5E11E4C4D697F55F4F;
+			remoteInfo = gifmodeMessagesExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		32E8415DD4FF854969F6F1A0 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A7AE0204EBB6F5B2C8C9AA3A /* gifmodeMessagesExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		14507E44F631A28BF68BDF9F /* ExtensionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionView.swift; sourceTree = "<group>"; };
+		1AE792A9045C24F83A77C127 /* gifmodeMessagesExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = gifmodeMessagesExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1EEF8362EB0B30137FC06924 /* gifmodeMessagesExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = gifmodeMessagesExtension.entitlements; sourceTree = "<group>"; };
+		3604B33393CF2E6ECBB96A59 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		82D511FAE0C5B4334A89541A /* gifmodeMessages.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = gifmodeMessages.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		82F9DA27DCBCB73F2CE1B8F7 /* gifmodeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = gifmodeApp.swift; sourceTree = "<group>"; };
+		84CC0FE1A620CB4C88E0456B /* gifmodeMessages.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = gifmodeMessages.entitlements; sourceTree = "<group>"; };
+		9C735176E98EFDEC816C5ED9 /* MessagesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesViewController.swift; sourceTree = "<group>"; };
+		D3AADD92D99E141B9FA4B99A /* ExtensionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtensionModel.swift; sourceTree = "<group>"; };
+		F145C20E53DF21F08F726339 /* Providers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Providers.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1B32E638CE081333B9459848 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				82D511FAE0C5B4334A89541A /* gifmodeMessages.app */,
+				1AE792A9045C24F83A77C127 /* gifmodeMessagesExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2C847F9F1B621E119E55BAF9 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				63AF29286E93FF0AEFE89CA8 /* gifmode */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		33F2A4315CBEA46317597ECA /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				D3AADD92D99E141B9FA4B99A /* ExtensionModel.swift */,
+				14507E44F631A28BF68BDF9F /* ExtensionView.swift */,
+				1EEF8362EB0B30137FC06924 /* gifmodeMessagesExtension.entitlements */,
+				3604B33393CF2E6ECBB96A59 /* Info.plist */,
+				9C735176E98EFDEC816C5ED9 /* MessagesViewController.swift */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		63AF29286E93FF0AEFE89CA8 /* gifmode */ = {
+			isa = PBXGroup;
+			children = (
+				F145C20E53DF21F08F726339 /* Providers.swift */,
+			);
+			path = gifmode;
+			sourceTree = "<group>";
+		};
+		77F0A1C1EDD28F0D14A4BED6 /* gifmode */ = {
+			isa = PBXGroup;
+			children = (
+				2C847F9F1B621E119E55BAF9 /* Sources */,
+			);
+			name = gifmode;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		85B3E52FE19DB6C1B13E7C2F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				82F9DA27DCBCB73F2CE1B8F7 /* gifmodeApp.swift */,
+				84CC0FE1A620CB4C88E0456B /* gifmodeMessages.entitlements */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		9337C84F65992BA22A713483 = {
+			isa = PBXGroup;
+			children = (
+				85B3E52FE19DB6C1B13E7C2F /* App */,
+				33F2A4315CBEA46317597ECA /* Extension */,
+				77F0A1C1EDD28F0D14A4BED6 /* gifmode */,
+				1B32E638CE081333B9459848 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		56547C5E11E4C4D697F55F4F /* gifmodeMessagesExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E33D89A21E9A6A4842152F11 /* Build configuration list for PBXNativeTarget "gifmodeMessagesExtension" */;
+			buildPhases = (
+				09FBEE6C835DD22667860A16 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = gifmodeMessagesExtension;
+			packageProductDependencies = (
+			);
+			productName = gifmodeMessagesExtension;
+			productReference = 1AE792A9045C24F83A77C127 /* gifmodeMessagesExtension.appex */;
+			productType = "com.apple.product-type.app-extension.messages";
+		};
+		97D2C4CF2E65B022455C4474 /* gifmodeMessages */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E6B91E475B8E27F87664043 /* Build configuration list for PBXNativeTarget "gifmodeMessages" */;
+			buildPhases = (
+				4B055210B7E6A67454F2007B /* Sources */,
+				32E8415DD4FF854969F6F1A0 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FFF176D38E440BC14012DF46 /* PBXTargetDependency */,
+			);
+			name = gifmodeMessages;
+			packageProductDependencies = (
+			);
+			productName = gifmodeMessages;
+			productReference = 82D511FAE0C5B4334A89541A /* gifmodeMessages.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8C20C72217833626D7DC5519 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					56547C5E11E4C4D697F55F4F = {
+						DevelopmentTeam = W48K29YKW7;
+						ProvisioningStyle = Automatic;
+					};
+					97D2C4CF2E65B022455C4474 = {
+						DevelopmentTeam = W48K29YKW7;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 485F22B1C30AE16D04029BC0 /* Build configuration list for PBXProject "gifmodeMessages" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9337C84F65992BA22A713483;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1B32E638CE081333B9459848 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				97D2C4CF2E65B022455C4474 /* gifmodeMessages */,
+				56547C5E11E4C4D697F55F4F /* gifmodeMessagesExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		09FBEE6C835DD22667860A16 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E4DE1A255876C9A8F591E81B /* ExtensionModel.swift in Sources */,
+				F026430FD7B2DBEEEC08DFE1 /* ExtensionView.swift in Sources */,
+				D0277EA2E161E9A2CAC5A581 /* MessagesViewController.swift in Sources */,
+				701007BB98ED47A77CB60073 /* Providers.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4B055210B7E6A67454F2007B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				59F7702EA090DEE33D4C8DDE /* gifmodeApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FFF176D38E440BC14012DF46 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 56547C5E11E4C4D697F55F4F /* gifmodeMessagesExtension */;
+			targetProxy = 81CCB2B2C919B7535E270338 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		76359700AF5D40DF29DA9FAC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/gifmodeMessages.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "gifmode for Messages";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.gifmode.messages;
+				PRODUCT_NAME = gifmodeMessages;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,6";
+			};
+			name = Debug;
+		};
+		7CECBF13E47BF8EB326CAA7D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = W48K29YKW7;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		89B5CBFF96197704A44C06A6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CODE_SIGN_ENTITLEMENTS = Extension/gifmodeMessagesExtension.entitlements;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.gifmode.messages.extension;
+				PRODUCT_NAME = gifmodeMessagesExtension;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,6";
+			};
+			name = Release;
+		};
+		A63CF07C69D26B777DBC72D4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = W48K29YKW7;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AE48A64E617C2C662A1BBA00 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/gifmodeMessages.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "gifmode for Messages";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.gifmode.messages;
+				PRODUCT_NAME = gifmodeMessages;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,6";
+			};
+			name = Release;
+		};
+		E2A676E69034015724607DE7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CODE_SIGN_ENTITLEMENTS = Extension/gifmodeMessagesExtension.entitlements;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.gifmode.messages.extension;
+				PRODUCT_NAME = gifmodeMessagesExtension;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				TARGETED_DEVICE_FAMILY = "1,2,6";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		485F22B1C30AE16D04029BC0 /* Build configuration list for PBXProject "gifmodeMessages" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A63CF07C69D26B777DBC72D4 /* Debug */,
+				7CECBF13E47BF8EB326CAA7D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5E6B91E475B8E27F87664043 /* Build configuration list for PBXNativeTarget "gifmodeMessages" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				76359700AF5D40DF29DA9FAC /* Debug */,
+				AE48A64E617C2C662A1BBA00 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E33D89A21E9A6A4842152F11 /* Build configuration list for PBXNativeTarget "gifmodeMessagesExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E2A676E69034015724607DE7 /* Debug */,
+				89B5CBFF96197704A44C06A6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8C20C72217833626D7DC5519 /* Project object */;
+}
