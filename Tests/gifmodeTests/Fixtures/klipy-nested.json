@@ -1,0 +1,23 @@
+{
+  "data": {
+    "data": [
+      {
+        "id": 42,
+        "slug": "cat-wave",
+        "title": "Cat Wave",
+        "file": {
+          "sm": { "gif": { "url": "https://static.klipy.com/cat-wave/sm.gif", "width": 220, "height": 160 } },
+          "md": { "gif": { "url": "https://static.klipy.com/cat-wave/md.gif", "width": "498", "height": "362" } }
+        }
+      },
+      {
+        "id": 7,
+        "file": {
+          "xs": { "gif": { "url": "https://static.klipy.com/7/xs.gif" } },
+          "hd": { "gif": { "url": "https://static.klipy.com/7/hd.gif" } }
+        }
+      },
+      { "id": 8, "title": "No file" }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "id": "abc123",
+      "title": "Happy Dance",
+      "images": {
+        "fixed_width": { "url": "https://media.giphy.com/abc123/200w.gif", "width": "200", "height": "113" },
+        "downsized_medium": { "url": "https://media.giphy.com/abc123/giphy.gif", "width": "480", "height": "270" }
+      }
+    },
+    {
+      "id": "fallback",
+      "images": {
+        "fixed_width_downsampled": { "url": "https://media.giphy.com/fallback/200w_d.gif" },
+        "original": { "url": "https://media.giphy.com/fallback/original.gif", "width": "640", "height": "480" }
+      }
+    },
+    {
+      "id": "no-preview",
+      "title": "Dropped",
+      "images": { "original": { "url": "https://media.giphy.com/no-preview/original.gif" } }
+    }
+  ]
+}

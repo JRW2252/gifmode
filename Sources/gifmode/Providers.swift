@@ -76,6 +76,11 @@ struct GiphyProvider: GIFProvider {
     }
 
     func fetch(kind: MediaKind, query: String, offset: Int, limit: Int, rating: String) async throws -> [GIF] {
+        let url = requestURL(kind: kind, query: query, offset: offset, limit: limit, rating: rating)
+        return try parse(try await getJSON(url, provider: name), kind: kind)
+    }
+
+    func requestURL(kind: MediaKind, query: String, offset: Int, limit: Int, rating: String) -> URL {
         let path = query.isEmpty ? "trending" : "search"
         var c = URLComponents(string: "https://api.giphy.com/v1/\(kind.rawValue)/\(path)")!
         var items = [
@@ -90,7 +95,10 @@ struct GiphyProvider: GIFProvider {
             items.append(URLQueryItem(name: "lang", value: Locale.current.language.languageCode?.identifier ?? "en"))
         }
         c.queryItems = items
-        let data = try await getJSON(c.url!, provider: name)
+        return c.url!
+    }
+
+    func parse(_ data: Data, kind: MediaKind) throws -> [GIF] {
         let decoded = try JSONDecoder().decode(Response.self, from: data)
         return decoded.data.compactMap { item in
             let i = item.images
@@ -114,6 +122,11 @@ struct KlipyProvider: GIFProvider {
     var name: String { "KLIPY" }
 
     func fetch(kind: MediaKind, query: String, offset: Int, limit: Int, rating: String) async throws -> [GIF] {
+        let url = requestURL(kind: kind, query: query, offset: offset, limit: limit)
+        return try parse(try await getJSON(url, provider: name), kind: kind)
+    }
+
+    func requestURL(kind: MediaKind, query: String, offset: Int, limit: Int) -> URL {
         let path = query.isEmpty ? "trending" : "search"
         var c = URLComponents(string: "https://api.klipy.com/api/v1/\(apiKey)/\(kind.rawValue)/\(path)")!
         var items = [
@@ -124,7 +137,10 @@ struct KlipyProvider: GIFProvider {
         ]
         if !query.isEmpty { items.append(URLQueryItem(name: "q", value: query)) }
         c.queryItems = items
-        let data = try await getJSON(c.url!, provider: name)
+        return c.url!
+    }
+
+    func parse(_ data: Data, kind: MediaKind) throws -> [GIF] {
         let root = try JSONSerialization.jsonObject(with: data)
 
         // Expected: { data: { data: [ ... ] } }, but accept a bare array at either level.
