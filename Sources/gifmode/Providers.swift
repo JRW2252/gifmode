@@ -43,6 +43,37 @@ extension GIFProvider {
     }
 }
 
+enum APIKey {
+    /// GIPHY and KLIPY issue plain alphanumeric keys; dashes and underscores are allowed for margin.
+    static let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_")
+
+    /// Why `key` can't be a valid key for `provider`, or nil if its format is fine.
+    /// The message names the offending characters but never repeats the key itself.
+    static func problem(with key: String, provider: String) -> String? {
+        let k = key.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !k.isEmpty else { return "Paste a \(provider) key first." }
+        var seen = Set<Unicode.Scalar>()
+        let bad = k.unicodeScalars.filter { !allowed.contains($0) && seen.insert($0).inserted }
+        guard !bad.isEmpty else { return nil }
+        let names = bad.prefix(3).map(describe).joined(separator: ", ")
+        return "\(provider) keys only contain letters, numbers, dashes and underscores, but this one has \(names). "
+            + "Check that nothing extra was copied along with it."
+    }
+
+    private static func describe(_ c: Unicode.Scalar) -> String {
+        switch c {
+        case " ": return "a space"
+        case "\t": return "a tab"
+        case "\n", "\r": return "a line break"
+        default:
+            if CharacterSet.controlCharacters.contains(c) || CharacterSet.whitespaces.contains(c) {
+                return "an invisible character"
+            }
+            return "“\(Character(c))”"
+        }
+    }
+}
+
 /// API URLs carry the key, so these requests never touch the on-disk URL cache.
 private let apiSession = URLSession(configuration: .ephemeral)
 
@@ -128,7 +159,9 @@ struct KlipyProvider: GIFProvider {
 
     func requestURL(kind: MediaKind, query: String, offset: Int, limit: Int) -> URL {
         let path = query.isEmpty ? "trending" : "search"
-        var c = URLComponents(string: "https://api.klipy.com/api/v1/\(apiKey)/\(kind.rawValue)/\(path)")!
+        // The key is a path segment, so escape anything that could add segments, a query or a fragment.
+        let key = apiKey.addingPercentEncoding(withAllowedCharacters: APIKey.allowed) ?? ""
+        var c = URLComponents(string: "https://api.klipy.com/api/v1/\(key)/\(kind.rawValue)/\(path)")!
         var items = [
             URLQueryItem(name: "page", value: String(offset / max(limit, 1) + 1)),
             URLQueryItem(name: "per_page", value: String(limit)),
