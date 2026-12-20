@@ -163,7 +163,9 @@ private struct KeyRow: View {
                     HStack(alignment: .firstTextBaseline) {
                         Text("❌ \(err)").font(.caption).foregroundStyle(.red)
                         Spacer()
-                        Button("Save Anyway") { save(force: true) }.font(.caption)
+                        if state.canForce {
+                            Button("Save Anyway") { save(force: true) }.font(.caption)
+                        }
                     }
                 }
             }
@@ -193,6 +195,12 @@ private struct KeyRow: View {
     private func save(force: Bool) {
         let key = state.draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !key.isEmpty else { return }
+        // A key in the wrong format can never work, so it can't be saved anyway.
+        if let problem = APIKey.problem(with: key, provider: source.name) {
+            state.error = problem
+            state.canForce = false
+            return
+        }
         if force {
             commit(key)
             return
@@ -207,6 +215,7 @@ private struct KeyRow: View {
                 commit(key)
             } catch {
                 state.error = "That key didn't work: \(error.localizedDescription)"
+                state.canForce = true
             }
         }
     }
@@ -224,6 +233,8 @@ private final class KeyRowState: ObservableObject {
     @Published var draft = ""
     @Published var testing = false
     @Published var error: String?
+    /// Offer "Save Anyway" only when the key looked right but the test search failed (e.g. offline).
+    @Published var canForce = false
     @Published var confirmRemove = false
 
     func begin() { draft = ""; error = nil; editing = true }
