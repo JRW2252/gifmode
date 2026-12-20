@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # Keeps action versions in .github/workflows current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Swift packages (none yet; picks them up once Package.resolved exists).
+  - package-ecosystem: swift
+    directory: /
+    schedule:
+      interval: weekly
