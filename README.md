@@ -78,10 +78,19 @@ Sources/gifmode/       Menu bar app (SwiftPM, AppKit + SwiftUI)
   Settings.swift         Keychain storage, key backup, launch at login
   HotKey.swift           Global shortcut (Carbon) and shortcut model
   GIFStore.swift         Download cache, clipboard, drag and drop, paste
+Tests/gifmodeTests/    Unit tests (Swift Testing) with JSON fixtures for provider parsing
 Support/Info.plist     Menu bar app bundle settings
 scripts/build-app.sh   Builds, signs (ad-hoc) and optionally installs the app
 Messages/              Messages extension (XcodeGen project.yml, app and extension sources)
 ```
+
+## Tests
+
+```bash
+swift test
+```
+
+Covers provider URL building and response parsing, result merging, cache file naming, grid layout and shortcuts. CI runs the tests and builds the Messages app on every push and pull request.
 
 ## Privacy
 

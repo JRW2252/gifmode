@@ -30,12 +30,17 @@ enum GIFStore {
         return dir
     }
 
+    /// A file name built only from letters, digits, spaces and dashes. Titles and ids come from
+    /// provider APIs, so neither may contribute "/", "." or anything else that could leave `folder`.
     static func fileName(for gif: GIF) -> String {
-        let base = gif.title.isEmpty ? "gif" : gif.title
-        let safe = base.components(separatedBy: CharacterSet.alphanumerics.union(.init(charactersIn: " -")).inverted)
-            .joined().trimmingCharacters(in: .whitespaces).prefix(40)
-        let id = gif.id.split(separator: ":").last.map(String.init) ?? UUID().uuidString
-        return "\(safe.isEmpty ? "gif" : String(safe))-\(id.prefix(12)).gif"
+        func clean(_ s: some StringProtocol) -> String {
+            s.components(separatedBy: CharacterSet.alphanumerics.union(.init(charactersIn: " -")).inverted)
+                .joined().trimmingCharacters(in: .whitespaces)
+        }
+        let safe = clean(gif.title).prefix(40)
+        let rawID = gif.id.split(separator: ":").last.map(String.init) ?? ""
+        let id = clean(rawID).replacingOccurrences(of: " ", with: "")
+        return "\(safe.isEmpty ? "gif" : String(safe))-\((id.isEmpty ? UUID().uuidString : id).prefix(12)).gif"
     }
 
     /// A real .gif file on disk: pasting or dropping a file URL is what keeps the animation in Messages.

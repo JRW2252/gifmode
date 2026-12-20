@@ -128,13 +128,16 @@ final class SearchModel {
     // MARK: Masonry layout & keyboard navigation
 
     /// Item indices per column, filled shortest-column-first so aspect ratios are preserved.
-    var layout: [[Int]] {
-        var cols = [[Int]](repeating: [], count: Self.columnCount)
-        var heights = [Double](repeating: 0, count: Self.columnCount)
-        for (i, g) in items.enumerated() {
+    var layout: [[Int]] { Self.masonry(items.map(\.aspect), columns: Self.columnCount) }
+
+    nonisolated static func masonry(_ aspects: [Double], columns: Int) -> [[Int]] {
+        guard columns > 0 else { return [] }
+        var cols = [[Int]](repeating: [], count: columns)
+        var heights = [Double](repeating: 0, count: columns)
+        for (i, a) in aspects.enumerated() {
             let c = heights.indices.min { heights[$0] < heights[$1] }!
             cols[c].append(i)
-            heights[c] += g.aspect + 0.05
+            heights[c] += a + 0.05
         }
         return cols
     }
